@@ -139,6 +139,15 @@ function createWorkspaceRecordRepositoryDouble({ viewerSub = 'debug_sub' } = {})
       return structuredClone(record);
     },
 
+    async resolvePreferredWorkspaceForViewer() {
+      return {
+        record: structuredClone(record),
+        resolvedWorkspaceId: record.workspaceId,
+        resolvedBoardId: record.workspace.ui.activeBoardId,
+        resolution: 'fallback-existing-home'
+      };
+    },
+
     async loadOrCreateAuthoritativeWorkspaceRecord() {
       return structuredClone(record);
     },

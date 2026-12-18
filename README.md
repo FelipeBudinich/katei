@@ -21,7 +21,7 @@ Katei currently ships in this repository as a single web app inside an npm works
 
 ### Runtime and UI
 
-- `apps/katei/package.json` pins Node `24.x`.
+- `apps/katei/package.json` pins Node.js `26.15.1` for Heroku and GitHub Actions.
 - The server stack is Express 5, Nunjucks, `cookie-parser`, `google-auth-library`, and the MongoDB Node driver.
 - The browser layer is server-rendered HTML enhanced by Stimulus controllers from `apps/katei/public/js/app.js`.
 - Tailwind CLI builds `apps/katei/styles/app.css` into `apps/katei/public/assets/app.css`.
@@ -115,7 +115,7 @@ Current access behavior:
 
 ## Local Development
 
-Use Node 24 and install from the repo root:
+Use Node.js 26.15.1 and install dependencies from the repository root.
 
 ```bash
 npm install
@@ -196,7 +196,7 @@ The primary automated deployment path checked into this repository is `.github/w
 What that workflow does today:
 
 1. Runs on pushes to `main` that touch `apps/katei`, `packages/brand`, root package manifests, or the workflow itself, while excluding markdown-only changes inside `apps/katei` and `packages/brand`.
-2. Sets up Node 24 and runs `npm ci` from the repo root.
+2. Sets up the Node.js version specified in `apps/katei/package.json` and runs `npm ci` from the repo root.
 3. Builds CSS with `npm run prepare:subtree:katei`.
 4. Copies `apps/katei` into a temporary deploy directory under `$RUNNER_TEMP`.
 5. Sets `PWA_BUILD_ID` from `GITHUB_SHA` and regenerates `public/sw.js` and `public/build-meta.json`.

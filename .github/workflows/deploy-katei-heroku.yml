@@ -31,7 +31,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
-          node-version: "24"
+          node-version-file: "apps/katei/package.json"
           cache: "npm"
           cache-dependency-path: package-lock.json
 
