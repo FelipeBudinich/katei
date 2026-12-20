@@ -247,3 +247,7 @@ Generated repo-local docs currently present:
 - `apps/katei/docs/env-inventory.json`
 - `apps/katei/docs/filetree.html`
 - `apps/katei/docs/filetree.json`
+
+## License
+
+Only Felipe Budinich’s original contributions to Katei are licensed under [MITNC-1.0](LICENSE). Contributions by other authors are excluded. Third-party components in [the vendor directory](apps/katei/public/vendor/) retain their own licenses.
